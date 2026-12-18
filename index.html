@@ -182,8 +182,9 @@ const CFG={apiKey:"AIzaSyArbVWOMA1scxtfeBat4CMyPuZoYJ_9R4o",authDomain:"calltrac
 const DOM='@calltracker-6d01e.firebaseapp.com';
 const ADMIN_UID='uMrA95hS5Rc4SqN4hSu6KkkCgYj2';
 const P={jo:'Joel',ju:'Juliana'};
-const APPS={tel:'Telemóvel',wa:'WhatsApp',ig:'Instagram',dc:'Discord',ft:'FaceTime'};
-const appName=a=>!a?'':(APPS[a]||(a.indexOf('o:')===0?a.slice(2):a));
+const APPS={tel:'Telemóvel',wa:'WhatsApp',ig:'Instagram',dc:'Discord'};
+const OLDAPPS={ft:'FaceTime'};
+const appName=a=>!a?'':(APPS[a]||OLDAPPS[a]||(a.indexOf('o:')===0?a.slice(2):a));
 const other=w=>w==='jo'?'ju':'jo';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
