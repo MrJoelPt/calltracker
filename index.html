@@ -248,7 +248,7 @@ ul{list-style:none;margin:0;padding:0}
 <div class="sec"><h3 data-t="language"></h3><select id="langS"></select></div>
 <div class="sec"><h3 data-t="theme"></h3><select id="themeS"></select></div>
 <div class="sec"><h3 data-t="notifs"></h3><p class="hint" style="margin:0" data-t="notifs_hint"></p><label class="chk"><input type="checkbox" id="notifC"><span data-t="notifs_on"></span></label><div class="msg" id="nmsg"></div></div>
-<div class="sec"><h3 data-t="change_pin"></h3><input id="pOld" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"><input id="pNew" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><input id="pNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><div class="row2"><button id="bPin" data-t="change_pin_btn"></button></div><div class="msg" id="pmsg"></div></div>
+<div class="sec"><h3 data-t="change_pin"></h3><p class="hint ao" style="margin:0" data-t="admin_pw_hint"></p><input id="pOld" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"><input id="pNew" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><input id="pNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><div class="row2"><button id="bPin" data-t="change_pin_btn"></button></div><div class="msg" id="pmsg"></div></div>
 <div class="sec"><h3 data-t="account"></h3><div class="row2"><span id="meN" style="flex:1;align-self:center"></span><button id="bOut" data-t="logout"></button></div></div>
 <div class="sec ao"><h3 data-t="data"></h3><div class="row2"><button id="bBackup" data-t="backup"></button><button id="bExp" data-t="export"></button><button id="bImp" data-t="import"></button></div>
 <textarea id="tx" hidden></textarea>
@@ -256,6 +256,7 @@ ul{list-style:none;margin:0;padding:0}
 <div class="msg" id="dmsg"></div></div>
 <div class="sec ao"><h3 data-t="activity"></h3><p class="hint" style="margin:0" data-t="activity_hint"></p><ul class="log" id="pubLog"></ul></div>
 <div class="sec adm ao"><h3>Admin</h3><div class="row2"><button id="bAdm" data-t="open_admin"></button></div>
+<h3 style="margin-top:6px" data-t="reset_ju_title"></h3><p class="hint" style="margin:0" data-t="reset_ju_hint"></p><input id="rjPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"><div class="row2"><button id="bRj" data-t="reset_ju_btn"></button></div><div class="msg" id="rjMsg"></div>
 <h3 style="margin-top:6px">Reset</h3><p class="hint" style="margin:0" data-t="reset_hint"></p>
 <div class="row2"><button id="bReset">Reset</button><span id="rc" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:600"><span data-t="reset_q"></span> <button class="danger" id="rYes" data-t="reset_yes"></button><button id="rNo" data-t="cancel"></button></span></div></div>
 </div></div>
@@ -274,12 +275,13 @@ ul{list-style:none;margin:0;padding:0}
 const CFG={apiKey:"AIzaSyArbVWOMA1scxtfeBat4CMyPuZoYJ_9R4o",authDomain:"calltracker-6d01e.firebaseapp.com",databaseURL:"https://calltracker-6d01e-default-rtdb.europe-west1.firebasedatabase.app",projectId:"calltracker-6d01e",storageBucket:"calltracker-6d01e.firebasestorage.app",messagingSenderId:"1036676868766",appId:"1:1036676868766:web:d749079d8fb562eea5698f"};
 const DOM='@calltracker-6d01e.firebaseapp.com';
 const ADMIN_UID='uMrA95hS5Rc4SqN4hSu6KkkCgYj2';
+const OLD_JU='aLaSyEkk1qeSoVB5nJyYBo6Y1vu2';
 const P={jo:'Joel',ju:'Juliana'};
 const EMOS=['❤️','😴','😂','😘','🥱','😢','🔋','📶','🍕','🚿'];
 
 // ---------- idiomas ----------
 const T={
-pt:{loc:'pt-PT',who_are_you:'Quem és?',enter:'Entrar',pin6:'O código tem 6 dígitos.',too_many:'Demasiadas tentativas. Espera uns minutos.',no_net:'Sem internet.',wrong_pin:'Código errado.',
+pt:{loc:'pt-PT',reset_ju_title:'Redefinir código da Juliana',reset_ju_hint:'Cria um código novo para a Juliana. O código antigo e a sessão dela deixam de funcionar.',reset_ju_btn:'Redefinir código',reset_ju_ok:'Código da Juliana redefinido. Diz-lhe o novo código.',reset_ju_err:'Não foi possível redefinir o código.',revoked:'Esta sessão já não é válida. Entra com o código novo.',admin_pw_hint:'Como admin podes usar uma password com letras, números e símbolos (mínimo 6 caracteres).',pw_short:'A password tem de ter pelo menos 6 caracteres.',pin_ph_admin:'Password',who_are_you:'Quem és?',enter:'Entrar',pin6:'O código tem 6 dígitos.',too_many:'Demasiadas tentativas. Espera uns minutos.',no_net:'Sem internet.',wrong_pin:'Código errado.',
  tab_home:'Início',tab_stats:'Estatísticas',tab_fun:'Diversão',
  next:'Próximo a cortar',anyone:'Qualquer um',last_cut:'Da última vez cortou {n} · {d} às {h}',no_recs_hint:'Ainda não há registos. Carrega em quem cortou.',cut:'{n} cortou',n_calls:'{c} chamadas registadas',undo:'Desfazer',manual_btn:'+ Outra data/hora',dropped_btn:'📶 A chamada caiu',dropped:'Chamada caiu',
  start_call:'▶ Iniciar chamada',in_call_by:'iniciada por {n}',
@@ -302,7 +304,7 @@ pt:{loc:'pt-PT',who_are_you:'Quem és?',enter:'Entrar',pin6:'O código tem 6 dí
  connecting:'a ligar…',synced:'sincronizado',offline:'offline',no_session:'sem sessão',error:'erro',records:'registos',
  act_add:'adicionou',act_edit:'editou',act_del:'apagou',act_reset:'fez reset ao histórico',act_import:'importou',act_restore:'restaurou',
  app_tel:'Telemóvel',min:'min',h:'h'},
-es:{loc:'es-ES',who_are_you:'¿Quién eres?',enter:'Entrar',pin6:'El código tiene 6 dígitos.',too_many:'Demasiados intentos. Espera unos minutos.',no_net:'Sin internet.',wrong_pin:'Código incorrecto.',
+es:{loc:'es-ES',reset_ju_title:'Restablecer código de Juliana',reset_ju_hint:'Crea un código nuevo para Juliana. El código antiguo y su sesión dejan de funcionar.',reset_ju_btn:'Restablecer código',reset_ju_ok:'Código de Juliana restablecido. Dile el código nuevo.',reset_ju_err:'No se pudo restablecer el código.',revoked:'Esta sesión ya no es válida. Entra con el código nuevo.',admin_pw_hint:'Como admin puedes usar una contraseña con letras, números y símbolos (mínimo 6 caracteres).',pw_short:'La contraseña debe tener al menos 6 caracteres.',pin_ph_admin:'Contraseña',who_are_you:'¿Quién eres?',enter:'Entrar',pin6:'El código tiene 6 dígitos.',too_many:'Demasiados intentos. Espera unos minutos.',no_net:'Sin internet.',wrong_pin:'Código incorrecto.',
  tab_home:'Inicio',tab_stats:'Estadísticas',tab_fun:'Diversión',
  next:'Próximo en colgar',anyone:'Cualquiera',last_cut:'La última vez colgó {n} · {d} a las {h}',no_recs_hint:'Aún no hay registros. Pulsa en quién colgó.',cut:'{n} colgó',n_calls:'{c} llamadas registradas',undo:'Deshacer',manual_btn:'+ Otra fecha/hora',dropped_btn:'📶 Se cortó la llamada',dropped:'Se cortó la llamada',
  start_call:'▶ Iniciar llamada',in_call_by:'iniciada por {n}',
@@ -325,7 +327,7 @@ es:{loc:'es-ES',who_are_you:'¿Quién eres?',enter:'Entrar',pin6:'El código tie
  connecting:'conectando…',synced:'sincronizado',offline:'sin conexión',no_session:'sin sesión',error:'error',records:'registros',
  act_add:'añadió',act_edit:'editó',act_del:'borró',act_reset:'reinició el historial',act_import:'importó',act_restore:'restauró',
  app_tel:'Teléfono',min:'min',h:'h'},
-en:{loc:'en-GB',who_are_you:'Who are you?',enter:'Sign in',pin6:'The code has 6 digits.',too_many:'Too many attempts. Wait a few minutes.',no_net:'No internet.',wrong_pin:'Wrong code.',
+en:{loc:'en-GB',reset_ju_title:"Reset Juliana's code",reset_ju_hint:'Creates a new code for Juliana. Her old code and session stop working.',reset_ju_btn:'Reset code',reset_ju_ok:"Juliana's code was reset. Tell her the new code.",reset_ju_err:"Couldn't reset the code.",revoked:'This session is no longer valid. Sign in with the new code.',admin_pw_hint:'As admin you can use a password with letters, numbers and symbols (at least 6 characters).',pw_short:'The password needs at least 6 characters.',pin_ph_admin:'Password',who_are_you:'Who are you?',enter:'Sign in',pin6:'The code has 6 digits.',too_many:'Too many attempts. Wait a few minutes.',no_net:'No internet.',wrong_pin:'Wrong code.',
  tab_home:'Home',tab_stats:'Stats',tab_fun:'Fun',
  next:'Next to hang up',anyone:'Anyone',last_cut:'Last time {n} hung up · {d} at {h}',no_recs_hint:'No records yet. Tap who hung up.',cut:'{n} hung up',n_calls:'{c} calls recorded',undo:'Undo',manual_btn:'+ Other date/time',dropped_btn:'📶 Call dropped',dropped:'Call dropped',
  start_call:'▶ Start call',in_call_by:'started by {n}',
@@ -409,7 +411,7 @@ function applyLang(){
  $('tJo').textContent=t('times',{n:'Joel'});$('tJu').textContent=t('times',{n:'Juliana'});
  $('pin').setAttribute('aria-label',t('pin6'));$('othT').placeholder=t('which_app');$('edO').placeholder=t('which_app');
  $('shN').placeholder=t('note_ph');$('edN').placeholder=t('note_ph');$('shD').placeholder='0';$('edDur').placeholder='0';
- $('pOld').placeholder=t('pin_old');$('pNew').placeholder=t('pin_new');$('pNew2').placeholder=t('pin_new2');
+ $('pOld').placeholder=t('pin_old');$('pNew').placeholder=t('pin_new');$('pNew2').placeholder=t('pin_new2');$('rjPin').placeholder=t('pin_new');
  $('bGear').setAttribute('aria-label',t('settings'));
  if(me)$('meN').textContent=t('session',{n:me.name});
  buildEdSelect();buildFilters();status(stKey,stCls);renderAll();
@@ -716,10 +718,27 @@ $('bBackup').onclick=()=>{
  let ok=false;try{const u=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ok=!/; wv\)/.test(navigator.userAgent)}catch(e){}
  if(ok)$('dmsg').textContent=t('backup_ok');else{$('tx').value=json;showTx('exp');$('dmsg').textContent=t('backup_fallback')}
 };
+// redefinir código da Juliana (admin)
+$('bRj').onclick=async()=>{
+ if(!isAdmin||!db)return;const pin=$('rjPin').value.trim();const m=$('rjMsg');m.className='msg';
+ if(!/^[0-9]{6}$/.test(pin)){m.textContent=t('pin6');return}
+ $('bRj').disabled=true;
+ try{
+  const sec=F.initializeApp(CFG,'sec'+Date.now());const sa=F.getAuth(sec);
+  const email='juliana'+Date.now().toString(36)+DOM;
+  const cred=await F.createUserWithEmailAndPassword(sa,email,pin);const nu=cred.user.uid;
+  await F.signOut(sa);
+  const ms=(await F.get(F.ref(db,'members'))).val()||{};
+  const c={};for(const k in ms)if(ms[k]==='ju')c['members/'+k]=null;
+  c['members/'+nu]='ju';c['logins/juliana']=email;
+  await commit(c,'restore',{note:t('reset_ju_title')});
+  $('rjPin').value='';m.textContent=t('reset_ju_ok');m.className='okm';
+ }catch(e){m.textContent=t('reset_ju_err')+(e&&e.code?' ('+e.code+')':'')}
+ $('bRj').disabled=false};
 // mudar código
 $('bPin').onclick=()=>{
- const o=$('pOld').value.trim(),n=$('pNew').value.trim(),n2=$('pNew2').value.trim();$('pmsg').className='msg';
- if(!/^[0-9]{6}$/.test(o)||!/^[0-9]{6}$/.test(n)){$('pmsg').textContent=t('pin6');return}
+ const o=$('pOld').value,n=$('pNew').value,n2=$('pNew2').value;$('pmsg').className='msg';
+ if(isAdmin){if(o.length<6||n.length<6){$('pmsg').textContent=t('pw_short');return}}else if(!/^[0-9]{6}$/.test(o)||!/^[0-9]{6}$/.test(n)){$('pmsg').textContent=t('pin6');return}
  if(n!==n2){$('pmsg').textContent=t('pin_mismatch');return}
  const u=auth&&auth.currentUser;if(!u)return;$('bPin').disabled=true;
  F.reauthenticateWithCredential(u,F.EmailAuthProvider.credential(u.email,o)).then(()=>F.updatePassword(u,n)).then(()=>{$('pmsg').textContent=t('pin_ok');$('pmsg').className='okm';['pOld','pNew','pNew2'].forEach(id=>$(id).value='')}).catch(err=>{const c=err.code||'';$('pmsg').textContent=c.indexOf('wrong')>=0||c.indexOf('invalid')>=0?t('wrong_pin'):(c.indexOf('too-many')>=0?t('too_many'):t('pin_err'))}).finally(()=>{$('bPin').disabled=false})};
@@ -755,22 +774,29 @@ function setRole(){$('bGear').hidden=!me;document.querySelectorAll('#set .ao').f
 applyLang();
 setInterval(()=>{render();if(TAB!=='home')renderTab()},60000);
 try{
- const app=F.initializeApp(CFG);auth=F.getAuth(app);let unsub=[];
- $('lf').onsubmit=ev=>{ev.preventDefault();const pin=$('pin').value.trim();if(!/^[0-9]{6}$/.test(pin)){$('lerr').textContent=t('pin6');return}
-  const u=$('lf').querySelector('input[name=lu]:checked').value;$('lgo').disabled=true;$('lerr').textContent='';
-  F.signInWithEmailAndPassword(auth,u+DOM,pin).catch(err=>{const c=err.code||'';$('lerr').textContent=c.indexOf('too-many')>=0?t('too_many'):(c.indexOf('network')>=0?t('no_net'):t('wrong_pin'));$('pin').value=''}).finally(()=>{$('lgo').disabled=false})};
+ const app=F.initializeApp(CFG);auth=F.getAuth(app);window.__ctApp=app;let unsub=[];
+ const pinMode=()=>{const u=$('lf').querySelector('input[name=lu]:checked').value;const pi=$('pin');if(u==='joel'){pi.removeAttribute('pattern');pi.maxLength=64;pi.inputMode='text';pi.style.letterSpacing='.1em';pi.placeholder=t('pin_ph_admin')}else{pi.setAttribute('pattern','[0-9]{6}');pi.maxLength=6;pi.inputMode='numeric';pi.style.letterSpacing='';pi.placeholder='••••••'}};
+ document.querySelectorAll('input[name=lu]').forEach(r=>r.onchange=pinMode);pinMode();
+ $('lf').onsubmit=async ev=>{ev.preventDefault();const u=$('lf').querySelector('input[name=lu]:checked').value;const pin=u==='joel'?$('pin').value:$('pin').value.trim();
+  if(u==='joel'?pin.length<6:!/^[0-9]{6}$/.test(pin)){$('lerr').textContent=u==='joel'?t('pw_short'):t('pin6');return}
+  $('lgo').disabled=true;$('lerr').textContent='';
+  let email=u+DOM;try{const sn=await F.get(F.ref(F.getDatabase(app),'logins/'+u));if(sn.exists()&&typeof sn.val()==='string')email=sn.val()}catch(e){}
+  F.signInWithEmailAndPassword(auth,email,pin).catch(err=>{const c=err.code||'';$('lerr').textContent=c.indexOf('too-many')>=0?t('too_many'):(c.indexOf('network')>=0?t('no_net'):t('wrong_pin'));$('pin').value=''}).finally(()=>{$('lgo').disabled=false})};
  $('bOut').onclick=()=>{$('set').hidden=true;$('adm').hidden=true;F.signOut(auth)};
- F.onAuthStateChanged(auth,u=>{
+ F.onAuthStateChanged(auth,async u=>{
   unsub.forEach(f=>{try{f()}catch(e){}});unsub=[];
   if(u&&(!u.email||u.isAnonymous)){F.signOut(auth);return}
   if(!u){db=null;me=null;isAdmin=false;L=[];LOG=[];ADDER={};TIMER=null;firstLoad=true;setRole();renderAll();$('login').hidden=false;status('no_session','off');return}
-  const nm=(u.email||'').split('@')[0];
-  me={uid:u.uid,name:nm==='joel'?'Joel':nm==='juliana'?'Juliana':nm,k:nm==='joel'?'jo':(nm==='juliana'?'ju':null)};
+  db=F.getDatabase(app);
   isAdmin=u.uid===ADMIN_UID;
+  let role=isAdmin?'jo':null;
+  if(!isAdmin){try{const ms=await F.get(F.ref(db,'members'));const mv=ms.val();if(mv)role=mv[u.uid]||null;else if(u.uid===OLD_JU)role='ju'}catch(e){role=null}
+   if(role!=='ju'){$('lerr').textContent=t('revoked');F.signOut(auth);return}}
+  else{try{const ms=await F.get(F.ref(db,'members'));if(!ms.exists())await F.update(F.ref(db),{['members/'+ADMIN_UID]:'jo',['members/'+OLD_JU]:'ju','logins/joel':'joel'+DOM,'logins/juliana':'juliana'+DOM})}catch(e){}}
+  me={uid:u.uid,name:role==='jo'?'Joel':'Juliana',k:role};
   setRole();
   $('meN').textContent=t('session',{n:me.name});
   $('login').hidden=true;$('pin').value='';
-  db=F.getDatabase(app);
   unsub.push(F.onValue(F.ref(db,'.info/connected'),s=>s.val()?status('synced','ok'):status('offline','off')));
   unsub.push(F.onValue(F.ref(db,'cortes'),snap=>{
    const v=snap.val()||{};const oldIds=new Set(L.map(e=>e.id));
