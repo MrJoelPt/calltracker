@@ -82,6 +82,15 @@ li button.sure{color:#fff;background:#d33;width:auto;padding:0 12px;font-size:14
 #mOk{background:var(--ink);color:var(--bg)}#mNo{background:none;color:var(--ink);border:1px solid var(--line)}
 .sync{font-size:12px;font-weight:500;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--card)}
 .sync.ok{color:#1a9a55}.sync.off{color:#d33}
+.data{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.data h3{font-size:14px;color:var(--mut);margin:0 0 8px;font-weight:600}
+.data .row{display:flex;flex-wrap:wrap;gap:8px}
+.data button,.imp button{padding:0 14px;background:var(--card);color:var(--ink);font-weight:600}
+.data textarea{width:100%;min-height:110px;margin-top:8px;font:13px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.data textarea[hidden],.data .row[hidden],.imp[hidden]{display:none}
+.imp{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;display:grid;gap:10px;font-weight:600}
+.imp .row{display:flex;gap:8px}.imp #iYes{background:var(--jo);color:#fff}
+.data .msg{font-size:13px;color:var(--mut);margin-top:6px}
 .wm{position:fixed;left:10px;bottom:8px;font-size:12px;color:var(--mut);opacity:.8}
 </style>
 <main>
@@ -94,6 +103,7 @@ li button.sure{color:#fff;background:#d33;width:auto;padding:0 12px;font-size:14
 <div class="undo"><span id="last"></span><button id="bUndo" hidden>Desfazer</button></div>
 <div class="manbar"><button id="bMan">+ Registo com outra data/hora</button></div>
 <form id="man" hidden><div class="who2"><label><input type="radio" name="mw" value="jo" checked><span>Joel</span></label><label><input type="radio" name="mw" value="ju"><span>Juliana</span></label></div><input type="datetime-local" id="mdt" required aria-label="Data e hora"><div class="mact"><button type="submit" id="mOk">Guardar</button><button type="button" id="mNo">Cancelar</button></div></form>
+<div class="imp" id="imp" hidden><span id="impTxt"></span><div class="row"><button id="iYes">Importar</button><button id="iNo">Agora não</button></div></div>
 <div class="stats">
 <div class="st jo"><b id="cJo">0</b><span>vezes o Joel</span></div>
 <div class="st ju"><b id="cJu">0</b><span>vezes a Juliana</span></div>
@@ -102,6 +112,11 @@ li button.sure{color:#fff;background:#d33;width:auto;padding:0 12px;font-size:14
 <h2>Histórico</h2>
 <ul id="hist"></ul>
 <div class="reset"><button id="bReset">Reset</button><span id="rc" hidden>Apagar todo o histórico? <button id="rYes">Sim, apagar tudo</button><button id="rNo">Cancelar</button></span></div>
+<div class="data"><h3>Dados (temporário)</h3>
+<div class="row"><button id="bExp">Exportar</button><button id="bImp">Importar</button></div>
+<textarea id="tx" hidden aria-label="Dados em JSON"></textarea>
+<div class="row" id="txAct" hidden><button id="bCopy">Copiar</button><button id="bDoImp">Importar estes dados</button><button id="bTxClose">Fechar</button></div>
+<div class="msg" id="dmsg"></div></div>
 </main>
 <div class="wm">made by MrJoelPt ❤️</div>
 </div>
@@ -166,6 +181,24 @@ const nowLocal=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth
 $('bMan').onclick=()=>{$('mdt').value=nowLocal();$('man').hidden=false;$('bMan').hidden=true};
 $('mNo').onclick=()=>{$('man').hidden=true;$('bMan').hidden=false};
 $('man').onsubmit=ev=>{ev.preventDefault();const v=$('mdt').value;if(!v)return;const t=new Date(v).getTime();if(isNaN(t))return;const w=$('man').querySelector('input[name=mw]:checked').value;addEntry(w,t,1);$('man').hidden=true;$('bMan').hidden=false};
+
+// ---- export / import ----
+function parseLog(txt){let d=JSON.parse(txt);const arr=Array.isArray(d)?d:(d&&Array.isArray(d.log)?d.log:[]);return arr.filter(e=>e&&(e.w==='jo'||e.w==='ju')&&typeof e.t==='number')}
+function importEntries(arr,done){if(!ready())return;const have=new Set(L.map(e=>e.w+'|'+e.t));let n=0;const ps=[];for(const e of arr){const k=e.w+'|'+e.t;if(have.has(k))continue;have.add(k);const o={w:e.w,t:e.t};if(e.m)o.m=1;ps.push(F.push(F.ref(db,'cortes'),o));n++}Promise.all(ps).then(()=>done&&done(n,arr.length-n)).catch(err=>$('dmsg').textContent='Erro: '+err.code)}
+const showTx=(mode)=>{$('tx').hidden=false;$('txAct').hidden=false;$('bCopy').hidden=mode!=='exp';$('bDoImp').hidden=mode!=='imp'};
+$('bExp').onclick=()=>{$('tx').value=JSON.stringify({log:L.map(e=>{const o={w:e.w,t:e.t};if(e.m)o.m=1;return o})});showTx('exp');$('dmsg').textContent=L.length+' registos exportados.'};
+$('bImp').onclick=()=>{$('tx').value='';showTx('imp');$('tx').focus();$('dmsg').textContent='Cola aqui os dados exportados.'};
+$('bTxClose').onclick=()=>{$('tx').hidden=true;$('txAct').hidden=true;$('dmsg').textContent=''};
+$('bCopy').onclick=()=>{const t=$('tx');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>$('dmsg').textContent='Copiado.').catch(()=>{try{document.execCommand('copy');$('dmsg').textContent='Copiado.'}catch(e){$('dmsg').textContent='Seleciona e copia manualmente.'}})};
+$('bDoImp').onclick=()=>{let arr;try{arr=parseLog($('tx').value)}catch(e){$('dmsg').textContent='Dados inválidos.';return}if(!arr.length){$('dmsg').textContent='Nenhum registo encontrado.';return}importEntries(arr,(n,d)=>{$('dmsg').textContent=n+' importados'+(d?', '+d+' já existiam':'')+'.';$('tx').hidden=true;$('txAct').hidden=true})};
+// migração automática da APK antiga
+let pendingImp=null;
+if(location.hash.indexOf('#import=')===0){try{pendingImp=parseLog(decodeURIComponent(location.hash.slice(8)))}catch(e){}history.replaceState(null,'',location.pathname)}
+let migrated=false;try{migrated=localStorage.getItem('ct-migrated')==='1'}catch(e){}
+const markMig=()=>{try{localStorage.setItem('ct-migrated','1')}catch(e){}$('imp').hidden=true};
+function offerImport(){if(!pendingImp||!pendingImp.length||migrated)return;const have=new Set(L.map(e=>e.w+'|'+e.t));const nNew=pendingImp.filter(e=>!have.has(e.w+'|'+e.t)).length;if(!nNew){markMig();return}$('impTxt').textContent='Encontrei '+nNew+' registos da versão antiga da app. Importar para a nuvem?';$('imp').hidden=false}
+$('iYes').onclick=()=>{importEntries(pendingImp,()=>{markMig();pendingImp=null})};
+$('iNo').onclick=()=>{markMig();pendingImp=null};
 try{
  const app=F.initializeApp(CFG);const auth=F.getAuth(app);
  F.onAuthStateChanged(auth,u=>{
@@ -177,6 +210,7 @@ try{
    L=Object.keys(v).map(id=>({id,w:v[id].w,t:v[id].t,m:v[id].m})).filter(e=>e.w&&e.t).sort((a,b)=>a.t-b.t);
    try{localStorage.setItem('ct-cache',JSON.stringify(L))}catch(e){}
    render();
+   if(pendingImp){offerImport()}
   },err=>status('erro: '+err.code,'off'));
  });
  F.signInAnonymously(auth).catch(err=>status('erro: '+err.code,'off'));
