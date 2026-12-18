@@ -163,12 +163,12 @@ ul{list-style:none;margin:0;padding:0}
 <div class="ph"><h2 data-t="settings"></h2><button id="setX" data-t="close"></button></div>
 <div class="sec"><h3 data-t="language"></h3><select id="langS"></select></div>
 <div class="sec"><h3 data-t="account"></h3><div class="row2"><span id="meN" style="flex:1;align-self:center"></span><button id="bOut" data-t="logout"></button></div></div>
-<div class="sec"><h3 data-t="data"></h3><div class="row2"><button id="bExp" data-t="export"></button><button id="bImp" data-t="import"></button></div>
+<div class="sec ao"><h3 data-t="data"></h3><div class="row2"><button id="bExp" data-t="export"></button><button id="bImp" data-t="import"></button></div>
 <textarea id="tx" hidden></textarea>
 <div class="row2" id="txAct" hidden><button id="bCopy" data-t="copy"></button><button id="bDoImp" data-t="import_these"></button><button id="bTxClose" data-t="close"></button></div>
 <div class="msg" id="dmsg"></div></div>
-<div class="sec"><h3 data-t="activity"></h3><p class="hint" style="margin:0" data-t="activity_hint"></p><ul class="log" id="pubLog"></ul></div>
-<div class="sec adm"><h3>Admin</h3><div class="row2"><button id="bAdm" data-t="open_admin"></button></div>
+<div class="sec ao"><h3 data-t="activity"></h3><p class="hint" style="margin:0" data-t="activity_hint"></p><ul class="log" id="pubLog"></ul></div>
+<div class="sec adm ao"><h3>Admin</h3><div class="row2"><button id="bAdm" data-t="open_admin"></button></div>
 <h3 style="margin-top:6px">Reset</h3><p class="hint" style="margin:0" data-t="reset_hint"></p>
 <div class="row2"><button id="bReset">Reset</button><span id="rc" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:600"><span data-t="reset_q"></span> <button class="danger" id="rYes" data-t="reset_yes"></button><button id="rNo" data-t="cancel"></button></span></div></div>
 </div></div>
@@ -412,7 +412,7 @@ $('edF').onsubmit=ev=>{ev.preventDefault();
 $('bUndo').onclick=()=>{if(L.length)delEntry(L[L.length-1])};
 
 // ---------- definições (só admin) ----------
-$('bGear').onclick=()=>{if(!isAdmin)return;$('set').hidden=false;renderLogs()};
+$('bGear').onclick=()=>{if(!me)return;$('set').hidden=false;renderLogs()};
 $('setX').onclick=()=>{$('set').hidden=true};
 $('bAdm').onclick=()=>{if(!isAdmin)return;$('adm').hidden=false;$('amsg').textContent='';renderLogs()};
 $('admX').onclick=()=>{$('adm').hidden=true};
@@ -438,7 +438,7 @@ $('iYes').onclick=()=>{importEntries(pendingImp).then(markMig).catch(()=>{})};
 $('iNo').onclick=markMig;
 
 // ---------- auth + sync ----------
-function setRole(){$('bGear').hidden=!isAdmin;$('lang').hidden=!me||isAdmin;if(!isAdmin){$('set').hidden=true;$('adm').hidden=true}}
+function setRole(){$('bGear').hidden=!me;$('lang').hidden=true;document.querySelectorAll('#set .ao').forEach(n=>n.hidden=!isAdmin);if(!me)$('set').hidden=true;if(!isAdmin)$('adm').hidden=true}
 applyLang();
 setInterval(render,60000);
 try{
