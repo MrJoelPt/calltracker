@@ -162,15 +162,15 @@ ul{list-style:none;margin:0;padding:0}
 <div class="row2" id="txAct" hidden><button id="bCopy">Copiar</button><button id="bDoImp">Importar estes dados</button><button id="bTxClose">Fechar</button></div>
 <div class="msg" id="dmsg"></div></div>
 <div class="sec"><h3>Atividade</h3><p class="hint" style="margin:0">Quem adicionou, editou ou apagou registos.</p><ul class="log" id="pubLog"></ul></div>
-<div class="sec adm" id="admSec" hidden><h3>Admin</h3><p class="hint" style="margin:0">Só visível para o Joel.</p><div class="row2"><button id="bAdm">Abrir painel de admin</button></div></div>
+<div class="sec adm" id="admSec" hidden><h3>Admin</h3><p class="hint" style="margin:0">Só visível para o Joel.</p><div class="row2"><button id="bAdm">Abrir painel de admin</button></div>
+<h3 style="margin-top:6px">Reset</h3><p class="hint" style="margin:0">Apaga todo o histórico. Fica no log e pode ser restaurado no painel de admin.</p>
+<div class="row2"><button id="bReset">Reset</button><span id="rc" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:600">Apagar tudo? <button class="danger" id="rYes">Sim, apagar tudo</button><button id="rNo">Cancelar</button></span></div></div>
 </div></div>
 
 <!-- admin -->
 <div class="panel" id="adm" hidden><div class="in">
 <div class="ph"><h2>Admin</h2><button id="admX">Fechar</button></div>
 <div class="sec"><h3>Log completo</h3><p class="hint" style="margin:0">Cada alteração guarda o estado anterior. "Restaurar" desfaz essa alteração.</p><div class="msg" id="amsg"></div><ul class="log" id="admLog"></ul></div>
-<div class="sec"><h3>Reset</h3><p class="hint" style="margin:0">Apaga todo o histórico. Fica no log e pode ser restaurado.</p>
-<div class="row2"><button id="bReset">Reset</button><span id="rc" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:600">Apagar tudo? <button class="danger" id="rYes">Sim, apagar tudo</button><button id="rNo">Cancelar</button></span></div></div>
 </div></div>
 
 <div class="sheet" id="impBox" hidden><div class="box"><h3>Dados da versão antiga</h3><p id="impTxt" style="margin:0"></p><button class="primary" id="iYes">Importar</button><button class="ghost" id="iNo">Agora não</button></div></div>
@@ -210,7 +210,7 @@ function render(){
  const cj=L.filter(e=>e.w==='jo').length,cu=L.length-cj;
  $('cJo').textContent=cj;$('cJu').textContent=cu;
  $('barJo').style.width=(L.length?cj/L.length*100:50)+'%';
- $('bUndo').hidden=!(isAdmin&&L.length);
+ $('bUndo').hidden=!(me&&L.length);
  $('last').textContent=L.length?L.length+' chamadas registadas':'';
  const h=$('hist');h.textContent='';
  if(!L.length){h.append(el('li','empty','Sem chamadas registadas.'));return}
@@ -226,7 +226,7 @@ function render(){
   if(e.m)who.append(el('span','tag','manual'));
   g.append(who,el('div','when',fmtT(e.t)+(e.a?' · '+appName(e.a):'')));
   row.append(dot,g);row.onclick=()=>openEdit(e);li.append(row);
-  if(isAdmin){const del=el('button','del','×');del.setAttribute('aria-label','Apagar registo');
+  if(me){const del=el('button','del','×');del.setAttribute('aria-label','Apagar registo');
    del.onclick=()=>{if(del.classList.contains('sure'))delEntry(e);else{del.classList.add('sure');del.textContent='Apagar?';setTimeout(()=>{del.classList.remove('sure');del.textContent='×'},3000)}};li.append(del)}
   h.append(li);
  }
@@ -270,7 +270,7 @@ function commit(changes,act,extra){
 }
 function addEntry(o){const id=F.push(F.ref(db,'cortes')).key;const c={};c['cortes/'+id]=clean(o);return commit(c,'add',{id,new:clean(o)})}
 function editEntry(e,o){const c={};c['cortes/'+e.id]=clean(o);return commit(c,'edit',{id:e.id,old:clean(e),new:clean(o)})}
-function delEntry(e){if(!isAdmin)return;const c={};c['cortes/'+e.id]=null;return commit(c,'del',{id:e.id,old:clean(e)})}
+function delEntry(e){if(!me)return;const c={};c['cortes/'+e.id]=null;return commit(c,'del',{id:e.id,old:clean(e)})}
 function restore(x){
  if(!isAdmin)return;const c={};let note='';
  if(x.act==='add'){c['cortes/'+x.id]=null;note='removido: '+desc(x.new)}
@@ -316,7 +316,7 @@ function openEdit(e){
  if(a.indexOf('o:')===0){edA.value='o';$('edO').value=a.slice(2)}else{edA.value=e?a:'tel';$('edO').value=''}
  $('edO').hidden=edA.value!=='o';
  $('edD').value=toLocalInput(e?e.t:Date.now());
- $('edDel').hidden=!(e&&isAdmin);
+ $('edDel').hidden=!(e&&me);
  $('ed').hidden=false;
 }
 $('bMan').onclick=()=>openEdit(null);
