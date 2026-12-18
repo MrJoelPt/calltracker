@@ -92,10 +92,38 @@ li button.sure{color:#fff;background:#d33;width:auto;padding:0 12px;font-size:14
 .imp{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;display:grid;gap:10px;font-weight:600}
 .imp .row{display:flex;gap:8px}.imp #iYes{background:var(--jo);color:#fff}
 .data .msg{font-size:13px;color:var(--mut);margin-top:6px}
+#login{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#login[hidden],.sheet[hidden]{display:none}
+#login form{width:100%;max-width:360px;display:grid;gap:14px}
+#login h2{font-size:28px;margin:0}
+#login p{margin:0;color:var(--mut)}
+#pin{font:inherit;font-size:28px;letter-spacing:.5em;text-align:center;min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+#lgo{background:var(--ink);color:var(--bg);font-weight:800;min-height:52px}
+#lerr{color:#d33;min-height:1.5em;font-size:14px}
+.me{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;margin:-6px 0 10px}
+.me button{background:none;color:var(--ink);text-decoration:underline;padding:0 4px;min-height:36px}
+.sheet{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.sheet h3{margin:0;font-size:18px}
+.apps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.apps button{background:var(--card);color:var(--ink);font-weight:700;min-height:52px}
+#oth{display:flex;gap:8px}#oth[hidden]{display:none}
+#othT,#mApp{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;flex:1;width:100%}
+#othOk{background:var(--ink);color:var(--bg);font-weight:700;padding:0 16px}
+#shNo{background:none;color:var(--ink);border:1px solid var(--line)}
 .wm{position:fixed;left:10px;bottom:8px;font-size:12px;color:var(--mut);opacity:.8}
 </style>
+<div id="login" hidden><form id="lf" autocomplete="on"><h2>CallTracker</h2><p>Quem és?</p>
+<div class="who2"><label><input type="radio" name="lu" value="joel" checked><span>Joel</span></label><label><input type="radio" name="lu" value="juliana"><span>Juliana</span></label></div>
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password" placeholder="••••••" aria-label="Código de 6 dígitos" required>
+<button id="lgo" type="submit">Entrar</button><div id="lerr"></div></form></div>
+<div class="sheet" id="sheet" hidden><div class="box"><h3 id="shT">Por onde foi a chamada?</h3>
+<div class="apps"><button data-a="tel">Telemóvel</button><button data-a="wa">WhatsApp</button><button data-a="ig">Instagram</button><button data-a="dc">Discord</button><button data-a="ft">FaceTime</button><button data-a="o">Outra…</button></div>
+<div id="oth" hidden><input id="othT" maxlength="25" placeholder="Qual app?" aria-label="Outra app"><button id="othOk">OK</button></div>
+<button id="shNo">Cancelar</button></div></div>
 <main>
 <h1>CallTracker <span id="sync" class="sync">a ligar…</span></h1>
+<div class="me"><span id="meN"></span><button id="bOut">Sair</button></div>
 <section class="next" id="next"><small>Próximo a cortar</small><b id="nextName">—</b><span id="nextWhy"></span></section>
 <div class="btns">
 <button id="bJo">Joel cortou<span>Joel</span></button>
@@ -103,7 +131,7 @@ li button.sure{color:#fff;background:#d33;width:auto;padding:0 12px;font-size:14
 </div>
 <div class="undo"><span id="last"></span><button id="bUndo" hidden>Desfazer</button></div>
 <div class="manbar"><button id="bMan">+ Registo com outra data/hora</button></div>
-<form id="man" hidden><div class="who2"><label><input type="radio" name="mw" value="jo" checked><span>Joel</span></label><label><input type="radio" name="mw" value="ju"><span>Juliana</span></label></div><input type="datetime-local" id="mdt" required aria-label="Data e hora"><div class="mact"><button type="submit" id="mOk">Guardar</button><button type="button" id="mNo">Cancelar</button></div></form>
+<form id="man" hidden><div class="who2"><label><input type="radio" name="mw" value="jo" checked><span>Joel</span></label><label><input type="radio" name="mw" value="ju"><span>Juliana</span></label></div><select id="mApp" aria-label="App"><option value="tel">Telemóvel</option><option value="wa">WhatsApp</option><option value="ig">Instagram</option><option value="dc">Discord</option><option value="ft">FaceTime</option><option value="">Sem app</option></select><input type="datetime-local" id="mdt" required aria-label="Data e hora"><div class="mact"><button type="submit" id="mOk">Guardar</button><button type="button" id="mNo">Cancelar</button></div></form>
 <div class="imp" id="imp" hidden><span id="impTxt"></span><div class="row"><button id="iYes">Importar</button><button id="iNo">Agora não</button></div></div>
 <div class="stats">
 <div class="st jo"><b id="cJo">0</b><span>vezes o Joel</span></div>
@@ -126,6 +154,9 @@ li button.sure{color:#fff;background:#d33;width:auto;padding:0 12px;font-size:14
 {
 const CFG={apiKey:"AIzaSyArbVWOMA1scxtfeBat4CMyPuZoYJ_9R4o",authDomain:"calltracker-6d01e.firebaseapp.com",databaseURL:"https://calltracker-6d01e-default-rtdb.europe-west1.firebasedatabase.app",projectId:"calltracker-6d01e",storageBucket:"calltracker-6d01e.firebasestorage.app",messagingSenderId:"1036676868766",appId:"1:1036676868766:web:d749079d8fb562eea5698f"};
 const P={jo:'Joel',ju:'Juliana'};
+const APPS={tel:'Telemóvel',wa:'WhatsApp',ig:'Instagram',dc:'Discord',ft:'FaceTime'};
+const appName=a=>!a?'':(APPS[a]||(a.indexOf('o:')===0?a.slice(2):a));
+const DOM='@calltracker-6d01e.firebaseapp.com';
 const other=w=>w==='jo'?'ju':'jo';
 const $=id=>document.getElementById(id);
 let L=[];
@@ -156,7 +187,7 @@ function render(){
   const who=document.createElement('div');who.className='who';who.textContent=P[e.w]||'?';
   if(i>0&&L[i-1].w===e.w){const t=document.createElement('span');t.className='tag';t.textContent='fora de vez';who.append(t)}
   if(e.m){const t=document.createElement('span');t.className='tag';t.textContent='manual';who.append(t)}
-  const when=document.createElement('div');when.className='when';when.textContent=fmtT(e.t);
+  const when=document.createElement('div');when.className='when';when.textContent=fmtT(e.t)+(e.a?' · '+appName(e.a):'');
   g.append(who,when);
   const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Apagar registo');
   del.onclick=()=>{if(del.classList.contains('sure')){delOne(e.id)}else{del.classList.add('sure');del.textContent='Apagar?';setTimeout(()=>{del.classList.remove('sure');del.textContent='×'},3000)}};
@@ -169,10 +200,18 @@ render();
 setInterval(render,60000);
 let db=null,F=window.FB;
 const ready=()=>{if(!db){status('sem ligação','off');return false}return true};
-function addEntry(w,t,m){if(!ready())return;const o={w,t};if(m)o.m=1;F.push(F.ref(db,'cortes'),o).catch(err=>status('erro: '+err.code,'off'))}
+function addEntry(w,t,m,a){if(!ready())return;const o={w,t};if(m)o.m=1;if(a)o.a=String(a).slice(0,30);F.push(F.ref(db,'cortes'),o).catch(err=>status('erro: '+err.code,'off'))}
 function delOne(id){if(!ready()||!id)return;F.remove(F.ref(db,'cortes/'+id))}
-$('bJo').onclick=()=>addEntry('jo',Date.now());
-$('bJu').onclick=()=>addEntry('ju',Date.now());
+let shW=null;
+const openSheet=w=>{shW=w;$('shT').textContent=P[w]+' cortou — por onde foi a chamada?';$('oth').hidden=true;$('othT').value='';$('sheet').hidden=false};
+const closeSheet=()=>{$('sheet').hidden=true;shW=null};
+$('bJo').onclick=()=>openSheet('jo');
+$('bJu').onclick=()=>openSheet('ju');
+document.querySelectorAll('.apps button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='o'){$('oth').hidden=false;$('othT').focus();return}addEntry(shW,Date.now(),0,a);closeSheet()});
+$('othOk').onclick=()=>{const v=$('othT').value.trim();if(!v){$('othT').focus();return}addEntry(shW,Date.now(),0,'o:'+v);closeSheet()};
+$('othT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('othOk').click()}};
+$('shNo').onclick=closeSheet;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
 $('bUndo').onclick=()=>{if(L.length)delOne(L[L.length-1].id)};
 $('bReset').onclick=()=>{$('bReset').hidden=true;$('rc').hidden=false};
 $('rNo').onclick=()=>{$('rc').hidden=true;$('bReset').hidden=false};
@@ -181,13 +220,13 @@ const pad=n=>String(n).padStart(2,'0');
 const nowLocal=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
 $('bMan').onclick=()=>{$('mdt').value=nowLocal();$('man').hidden=false;$('bMan').hidden=true};
 $('mNo').onclick=()=>{$('man').hidden=true;$('bMan').hidden=false};
-$('man').onsubmit=ev=>{ev.preventDefault();const v=$('mdt').value;if(!v)return;const t=new Date(v).getTime();if(isNaN(t))return;const w=$('man').querySelector('input[name=mw]:checked').value;addEntry(w,t,1);$('man').hidden=true;$('bMan').hidden=false};
+$('man').onsubmit=ev=>{ev.preventDefault();const v=$('mdt').value;if(!v)return;const t=new Date(v).getTime();if(isNaN(t))return;const w=$('man').querySelector('input[name=mw]:checked').value;addEntry(w,t,1,$('mApp').value);$('man').hidden=true;$('bMan').hidden=false};
 
 // ---- export / import ----
 function parseLog(txt){let d=JSON.parse(txt);const arr=Array.isArray(d)?d:(d&&Array.isArray(d.log)?d.log:[]);return arr.filter(e=>e&&(e.w==='jo'||e.w==='ju')&&typeof e.t==='number')}
-function importEntries(arr,done){if(!ready())return;const have=new Set(L.map(e=>e.w+'|'+e.t));let n=0;const ps=[];for(const e of arr){const k=e.w+'|'+e.t;if(have.has(k))continue;have.add(k);const o={w:e.w,t:e.t};if(e.m)o.m=1;ps.push(F.push(F.ref(db,'cortes'),o));n++}Promise.all(ps).then(()=>done&&done(n,arr.length-n)).catch(err=>$('dmsg').textContent='Erro: '+err.code)}
+function importEntries(arr,done){if(!ready())return;const have=new Set(L.map(e=>e.w+'|'+e.t));let n=0;const ps=[];for(const e of arr){const k=e.w+'|'+e.t;if(have.has(k))continue;have.add(k);const o={w:e.w,t:e.t};if(e.m)o.m=1;if(typeof e.a==='string'&&e.a)o.a=e.a.slice(0,30);ps.push(F.push(F.ref(db,'cortes'),o));n++}Promise.all(ps).then(()=>done&&done(n,arr.length-n)).catch(err=>$('dmsg').textContent='Erro: '+err.code)}
 const showTx=(mode)=>{$('tx').hidden=false;$('txAct').hidden=false;$('bCopy').hidden=mode!=='exp';$('bDoImp').hidden=mode!=='imp'};
-$('bExp').onclick=()=>{$('tx').value=JSON.stringify({log:L.map(e=>{const o={w:e.w,t:e.t};if(e.m)o.m=1;return o})});showTx('exp');$('dmsg').textContent=L.length+' registos exportados.'};
+$('bExp').onclick=()=>{$('tx').value=JSON.stringify({log:L.map(e=>{const o={w:e.w,t:e.t};if(e.m)o.m=1;if(e.a)o.a=e.a;return o})});showTx('exp');$('dmsg').textContent=L.length+' registos exportados.'};
 $('bImp').onclick=()=>{$('tx').value='';showTx('imp');$('tx').focus();$('dmsg').textContent='Cola aqui os dados exportados.'};
 $('bTxClose').onclick=()=>{$('tx').hidden=true;$('txAct').hidden=true;$('dmsg').textContent=''};
 $('bCopy').onclick=()=>{const t=$('tx');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>$('dmsg').textContent='Copiado.').catch(()=>{try{document.execCommand('copy');$('dmsg').textContent='Copiado.'}catch(e){$('dmsg').textContent='Seleciona e copia manualmente.'}})};
@@ -201,20 +240,26 @@ function offerImport(){if(!pendingImp||!pendingImp.length||migrated)return;const
 $('iYes').onclick=()=>{importEntries(pendingImp,()=>{markMig();pendingImp=null})};
 $('iNo').onclick=()=>{markMig();pendingImp=null};
 try{
- const app=F.initializeApp(CFG);const auth=F.getAuth(app);
+ const app=F.initializeApp(CFG);const auth=F.getAuth(app);let unsub=[];
+ $('lf').onsubmit=ev=>{ev.preventDefault();const pin=$('pin').value.trim();if(!/^[0-9]{6}$/.test(pin)){$('lerr').textContent='O código tem 6 dígitos.';return}
+  const u=$('lf').querySelector('input[name=lu]:checked').value;$('lgo').disabled=true;$('lerr').textContent='';
+  F.signInWithEmailAndPassword(auth,u+DOM,pin).catch(err=>{const c=err.code||'';$('lerr').textContent=c.indexOf('too-many')>=0?'Demasiadas tentativas. Espera uns minutos.':(c.indexOf('network')>=0?'Sem internet.':'Código errado.');$('pin').value=''}).finally(()=>{$('lgo').disabled=false})};
+ $('bOut').onclick=()=>{F.signOut(auth)};
  F.onAuthStateChanged(auth,u=>{
-  if(!u)return;
+  unsub.forEach(f=>{try{f()}catch(e){}});unsub=[];
+  if(!u){db=null;L=[];try{localStorage.removeItem('ct-cache')}catch(e){}render();$('login').hidden=false;$('meN').textContent='';status('sem sessão','off');return}
+  $('login').hidden=true;$('pin').value='';
+  const nm=(u.email||'').split('@')[0];$('meN').textContent='Olá '+(nm==='joel'?'Joel':nm==='juliana'?'Juliana':nm);
   db=F.getDatabase(app);
-  F.onValue(F.ref(db,'.info/connected'),s=>s.val()?status('sincronizado','ok'):status('offline','off'));
-  F.onValue(F.ref(db,'cortes'),snap=>{
+  unsub.push(F.onValue(F.ref(db,'.info/connected'),s=>s.val()?status('sincronizado','ok'):status('offline','off')));
+  unsub.push(F.onValue(F.ref(db,'cortes'),snap=>{
    const v=snap.val()||{};
-   L=Object.keys(v).map(id=>({id,w:v[id].w,t:v[id].t,m:v[id].m})).filter(e=>e.w&&e.t).sort((a,b)=>a.t-b.t);
+   L=Object.keys(v).map(id=>({id,w:v[id].w,t:v[id].t,m:v[id].m,a:v[id].a})).filter(e=>e.w&&e.t).sort((a,b)=>a.t-b.t);
    try{localStorage.setItem('ct-cache',JSON.stringify(L))}catch(e){}
    render();
    if(pendingImp){offerImport()}
-  },err=>status('erro: '+err.code,'off'));
+  },err=>status('erro: '+err.code,'off')));
  });
- F.signInAnonymously(auth).catch(err=>status('erro: '+err.code,'off'));
 }catch(err){status('erro','off')}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
