@@ -450,6 +450,7 @@ try{
  F.onAuthStateChanged(auth,u=>{
   unsub.forEach(f=>{try{f()}catch(e){}});unsub=[];
   if(!u){db=null;me=null;isAdmin=false;L=[];LOG=[];ADDER={};setRole();render();$('login').hidden=false;status('no_session','off');return}
+  if(!u.email||u.isAnonymous){F.signOut(auth);return}
   const nm=(u.email||'').split('@')[0];
   me={uid:u.uid,name:nm==='joel'?'Joel':nm==='juliana'?'Juliana':nm,k:nm==='joel'?'jo':(nm==='juliana'?'ju':null)};
   isAdmin=u.uid===ADMIN_UID;
