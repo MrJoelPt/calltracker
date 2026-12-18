@@ -116,68 +116,69 @@ ul{list-style:none;margin:0;padding:0}
 .log .t b{font-weight:700}
 .log button{background:var(--bg);font-size:13px;font-weight:600;padding:0 10px;min-height:36px;flex:none}
 .adm{border:2px solid var(--jo)}
+#lang{width:auto;min-height:44px;padding:0 8px;font-weight:600;background:var(--card);border:0}
+.by{font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
 
-<div id="login" hidden><form id="lf" autocomplete="on"><h2>CallTracker</h2><p>Quem és?</p>
+<div id="login" hidden><form id="lf" autocomplete="on"><div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">CallTracker</h2><select id="langL" aria-label="Idioma"></select></div><p data-t="who_are_you"></p>
 <div class="who2"><label><input type="radio" name="lu" value="joel" checked><span>Joel</span></label><label><input type="radio" name="lu" value="juliana"><span>Juliana</span></label></div>
-<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password" placeholder="••••••" aria-label="Código de 6 dígitos" required>
-<button class="primary" id="lgo" type="submit">Entrar</button><div class="err" id="lerr"></div></form></div>
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password" placeholder="••••••" required>
+<button class="primary" id="lgo" type="submit" data-t="enter"></button><div class="err" id="lerr"></div></form></div>
 
 <main>
-<header><h1>CallTracker</h1><span id="sync" class="sync">a ligar…</span><span class="sp"></span>
-<button id="bGear" aria-label="Definições"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<header><h1>CallTracker</h1><span id="sync" class="sync"></span><span class="sp"></span>
+<select id="lang" aria-label="Idioma" hidden></select>
+<button id="bGear" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 
-<section class="next" id="next"><small>Próximo a cortar</small><b id="nextName">—</b><span id="nextWhy"></span></section>
-<div class="btns"><button id="bJo">Joel cortou</button><button id="bJu">Juliana cortou</button></div>
-<div class="undo"><span id="last"></span><button class="link" id="bUndo" hidden>Desfazer</button></div>
-<button class="wide" id="bMan">+ Registo com outra data/hora</button>
-<div class="stats"><div class="st jo"><b id="cJo">0</b><span>vezes o Joel</span></div><div class="st ju"><b id="cJu">0</b><span>vezes a Juliana</span></div></div>
+<section class="next" id="next"><small data-t="next"></small><b id="nextName">—</b><span id="nextWhy"></span></section>
+<div class="btns"><button id="bJo"></button><button id="bJu"></button></div>
+<div class="undo"><span id="last"></span><button class="link" id="bUndo" hidden data-t="undo"></button></div>
+<button class="wide" id="bMan" data-t="manual_btn"></button>
+<div class="stats"><div class="st jo"><b id="cJo">0</b><span id="tJo"></span></div><div class="st ju"><b id="cJu">0</b><span id="tJu"></span></div></div>
 <div class="bar"><i id="barJo" style="width:50%"></i><u></u></div>
-<h2>Histórico</h2><p class="hint">Toca num registo para o editar.</p>
+<h2 data-t="history"></h2><p class="hint" data-t="tap_edit"></p>
 <ul id="hist"></ul>
 </main>
 <div class="wm">made by MrJoelPt ❤️</div>
 
-<!-- escolher app -->
-<div class="sheet" id="sheet" hidden><div class="box"><h3 id="shT">Por onde foi a chamada?</h3>
+<div class="sheet" id="sheet" hidden><div class="box"><h3 id="shT"></h3>
 <div class="apps" id="apps"></div>
-<div class="inl" id="oth" hidden><input id="othT" maxlength="25" placeholder="Qual app?" aria-label="Outra app"><button class="primary" id="othOk">OK</button></div>
-<button class="ghost" id="shNo">Cancelar</button></div></div>
+<div class="inl" id="oth" hidden><input id="othT" maxlength="25"><button class="primary" id="othOk">OK</button></div>
+<button class="ghost" id="shNo" data-t="cancel"></button></div></div>
 
-<!-- editar / registo manual -->
-<div class="sheet" id="ed" hidden><form class="box" id="edF"><h3 id="edT">Editar registo</h3>
+<div class="sheet" id="ed" hidden><form class="box" id="edF"><h3 id="edT"></h3>
 <div class="who2"><label><input type="radio" name="ew" value="jo" checked><span>Joel</span></label><label><input type="radio" name="ew" value="ju"><span>Juliana</span></label></div>
-<select id="edA" aria-label="App"></select>
-<input id="edO" maxlength="25" placeholder="Qual app?" aria-label="Outra app" hidden>
-<input type="datetime-local" id="edD" required aria-label="Data e hora">
-<button class="primary" type="submit">Guardar</button>
-<button class="danger" type="button" id="edDel" hidden>Apagar registo</button>
-<button class="ghost" type="button" id="edNo">Cancelar</button>
+<select id="edA"></select>
+<input id="edO" maxlength="25" hidden>
+<input type="datetime-local" id="edD" required>
+<div class="by" id="edBy"></div>
+<button class="primary" type="submit" data-t="save"></button>
+<button class="danger" type="button" id="edDel" hidden data-t="delete_rec"></button>
+<button class="ghost" type="button" id="edNo" data-t="cancel"></button>
 <div class="err" id="edErr"></div></form></div>
 
-<!-- definições -->
 <div class="panel" id="set" hidden><div class="in">
-<div class="ph"><h2>Definições</h2><button id="setX">Fechar</button></div>
-<div class="sec"><h3>Conta</h3><div class="row2"><span id="meN" style="flex:1;align-self:center"></span><button id="bOut">Terminar sessão</button></div></div>
-<div class="sec"><h3>Dados</h3><div class="row2"><button id="bExp">Exportar</button><button id="bImp">Importar</button></div>
-<textarea id="tx" hidden aria-label="Dados em JSON"></textarea>
-<div class="row2" id="txAct" hidden><button id="bCopy">Copiar</button><button id="bDoImp">Importar estes dados</button><button id="bTxClose">Fechar</button></div>
+<div class="ph"><h2 data-t="settings"></h2><button id="setX" data-t="close"></button></div>
+<div class="sec"><h3 data-t="language"></h3><select id="langS"></select></div>
+<div class="sec"><h3 data-t="account"></h3><div class="row2"><span id="meN" style="flex:1;align-self:center"></span><button id="bOut" data-t="logout"></button></div></div>
+<div class="sec"><h3 data-t="data"></h3><div class="row2"><button id="bExp" data-t="export"></button><button id="bImp" data-t="import"></button></div>
+<textarea id="tx" hidden></textarea>
+<div class="row2" id="txAct" hidden><button id="bCopy" data-t="copy"></button><button id="bDoImp" data-t="import_these"></button><button id="bTxClose" data-t="close"></button></div>
 <div class="msg" id="dmsg"></div></div>
-<div class="sec"><h3>Atividade</h3><p class="hint" style="margin:0">Quem adicionou, editou ou apagou registos.</p><ul class="log" id="pubLog"></ul></div>
-<div class="sec adm" id="admSec" hidden><h3>Admin</h3><p class="hint" style="margin:0">Só visível para o Joel.</p><div class="row2"><button id="bAdm">Abrir painel de admin</button></div>
-<h3 style="margin-top:6px">Reset</h3><p class="hint" style="margin:0">Apaga todo o histórico. Fica no log e pode ser restaurado no painel de admin.</p>
-<div class="row2"><button id="bReset">Reset</button><span id="rc" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:600">Apagar tudo? <button class="danger" id="rYes">Sim, apagar tudo</button><button id="rNo">Cancelar</button></span></div></div>
+<div class="sec"><h3 data-t="activity"></h3><p class="hint" style="margin:0" data-t="activity_hint"></p><ul class="log" id="pubLog"></ul></div>
+<div class="sec adm"><h3>Admin</h3><div class="row2"><button id="bAdm" data-t="open_admin"></button></div>
+<h3 style="margin-top:6px">Reset</h3><p class="hint" style="margin:0" data-t="reset_hint"></p>
+<div class="row2"><button id="bReset">Reset</button><span id="rc" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:600"><span data-t="reset_q"></span> <button class="danger" id="rYes" data-t="reset_yes"></button><button id="rNo" data-t="cancel"></button></span></div></div>
 </div></div>
 
-<!-- admin -->
 <div class="panel" id="adm" hidden><div class="in">
-<div class="ph"><h2>Admin</h2><button id="admX">Fechar</button></div>
-<div class="sec"><h3>Log completo</h3><p class="hint" style="margin:0">Cada alteração guarda o estado anterior. "Restaurar" desfaz essa alteração.</p><div class="msg" id="amsg"></div><ul class="log" id="admLog"></ul></div>
+<div class="ph"><h2>Admin</h2><button id="admX" data-t="close"></button></div>
+<div class="sec"><h3 data-t="full_log"></h3><p class="hint" style="margin:0" data-t="full_log_hint"></p><div class="msg" id="amsg"></div><ul class="log" id="admLog"></ul></div>
 </div></div>
 
-<div class="sheet" id="impBox" hidden><div class="box"><h3>Dados da versão antiga</h3><p id="impTxt" style="margin:0"></p><button class="primary" id="iYes">Importar</button><button class="ghost" id="iNo">Agora não</button></div></div>
+<div class="sheet" id="impBox" hidden><div class="box"><h3 data-t="old_data"></h3><p id="impTxt" style="margin:0"></p><button class="primary" id="iYes" data-t="import"></button><button class="ghost" id="iNo" data-t="not_now"></button></div></div>
 
 <script src="fb.js"></script>
 <script>
@@ -186,8 +187,51 @@ const CFG={apiKey:"AIzaSyArbVWOMA1scxtfeBat4CMyPuZoYJ_9R4o",authDomain:"calltrac
 const DOM='@calltracker-6d01e.firebaseapp.com';
 const ADMIN_UID='uMrA95hS5Rc4SqN4hSu6KkkCgYj2';
 const P={jo:'Joel',ju:'Juliana'};
-const APPS={tel:'Telemóvel',wa:'WhatsApp',ig:'Instagram',dc:'Discord'};
-const OLDAPPS={ft:'FaceTime'};
+
+// ---------- idiomas ----------
+const T={
+pt:{loc:'pt-PT',who_are_you:'Quem és?',enter:'Entrar',pin6:'O código tem 6 dígitos.',too_many:'Demasiadas tentativas. Espera uns minutos.',no_net:'Sem internet.',wrong_pin:'Código errado.',
+ next:'Próximo a cortar',anyone:'Qualquer um',last_cut:'Da última vez cortou {n} · {d} às {h}',no_recs_hint:'Ainda não há registos. Carrega em quem cortou.',cut:'{n} cortou',n_calls:'{c} chamadas registadas',undo:'Desfazer',manual_btn:'+ Registo com outra data/hora',
+ times:'vezes {n}',history:'Histórico',tap_edit:'Toca num registo para o editar.',no_calls:'Sem chamadas registadas.',off_turn:'fora de vez',manual:'manual',added_by:'adicionado por {n}',today:'Hoje',yesterday:'Ontem',del_q:'Apagar?',
+ sheet_t:'{n} cortou — por onde foi a chamada?',other:'Outra…',which_app:'Qual app?',cancel:'Cancelar',edit_rec:'Editar registo',new_rec:'Novo registo',no_app:'Sem app',save:'Guardar',delete_rec:'Apagar registo',confirm_del:'Confirmar: apagar',bad_date:'Data inválida.',app_name_req:'Escreve o nome da app.',
+ settings:'Definições',close:'Fechar',language:'Idioma',account:'Conta',session:'Sessão: {n}',logout:'Terminar sessão',data:'Dados',export:'Exportar',import:'Importar',copy:'Copiar',import_these:'Importar estes dados',exported:'{c} registos exportados.',paste_here:'Cola aqui os dados exportados.',copied:'Copiado.',copy_manual:'Seleciona e copia manualmente.',invalid:'Dados inválidos.',none_found:'Nenhum registo encontrado.',imported:'{c} importados',existed:', {d} já existiam',import_err:'Erro ao importar.',
+ activity:'Atividade',activity_hint:'Quem adicionou, editou ou apagou registos.',no_activity:'Ainda sem atividade.',open_admin:'Abrir painel de admin',reset_hint:'Apaga todo o histórico. Fica no log e pode ser restaurado no painel de admin.',reset_q:'Apagar tudo?',reset_yes:'Sim, apagar tudo',
+ full_log:'Log completo',full_log_hint:'Cada alteração guarda o estado anterior. "Restaurar" desfaz essa alteração.',restore:'Restaurar',confirm:'Confirmar?',restored:'Restaurado.',restore_err:'Não foi possível restaurar.',
+ old_data:'Dados da versão antiga',old_found:'Encontrei {c} registos da versão antiga da app neste telemóvel. Importar para a nuvem?',not_now:'Agora não',
+ connecting:'a ligar…',synced:'sincronizado',offline:'offline',no_session:'sem sessão',error:'erro',records:'registos',
+ act_add:'adicionou',act_edit:'editou',act_del:'apagou',act_reset:'fez reset ao histórico',act_import:'importou',act_restore:'restaurou',
+ app_tel:'Telemóvel'},
+es:{loc:'es-ES',who_are_you:'¿Quién eres?',enter:'Entrar',pin6:'El código tiene 6 dígitos.',too_many:'Demasiados intentos. Espera unos minutos.',no_net:'Sin internet.',wrong_pin:'Código incorrecto.',
+ next:'Próximo en colgar',anyone:'Cualquiera',last_cut:'La última vez colgó {n} · {d} a las {h}',no_recs_hint:'Aún no hay registros. Pulsa en quién colgó.',cut:'{n} colgó',n_calls:'{c} llamadas registradas',undo:'Deshacer',manual_btn:'+ Registro con otra fecha/hora',
+ times:'veces {n}',history:'Historial',tap_edit:'Toca un registro para editarlo.',no_calls:'No hay llamadas registradas.',off_turn:'fuera de turno',manual:'manual',added_by:'añadido por {n}',today:'Hoy',yesterday:'Ayer',del_q:'¿Borrar?',
+ sheet_t:'{n} colgó — ¿por dónde fue la llamada?',other:'Otra…',which_app:'¿Qué app?',cancel:'Cancelar',edit_rec:'Editar registro',new_rec:'Nuevo registro',no_app:'Sin app',save:'Guardar',delete_rec:'Borrar registro',confirm_del:'Confirmar: borrar',bad_date:'Fecha no válida.',app_name_req:'Escribe el nombre de la app.',
+ settings:'Ajustes',close:'Cerrar',language:'Idioma',account:'Cuenta',session:'Sesión: {n}',logout:'Cerrar sesión',data:'Datos',export:'Exportar',import:'Importar',copy:'Copiar',import_these:'Importar estos datos',exported:'{c} registros exportados.',paste_here:'Pega aquí los datos exportados.',copied:'Copiado.',copy_manual:'Selecciona y copia manualmente.',invalid:'Datos no válidos.',none_found:'No se encontró ningún registro.',imported:'{c} importados',existed:', {d} ya existían',import_err:'Error al importar.',
+ activity:'Actividad',activity_hint:'Quién añadió, editó o borró registros.',no_activity:'Aún sin actividad.',open_admin:'Abrir panel de admin',reset_hint:'Borra todo el historial. Queda en el log y se puede restaurar en el panel de admin.',reset_q:'¿Borrar todo?',reset_yes:'Sí, borrar todo',
+ full_log:'Log completo',full_log_hint:'Cada cambio guarda el estado anterior. "Restaurar" deshace ese cambio.',restore:'Restaurar',confirm:'¿Confirmar?',restored:'Restaurado.',restore_err:'No se pudo restaurar.',
+ old_data:'Datos de la versión antigua',old_found:'He encontrado {c} registros de la versión antigua de la app en este móvil. ¿Importarlos a la nube?',not_now:'Ahora no',
+ connecting:'conectando…',synced:'sincronizado',offline:'sin conexión',no_session:'sin sesión',error:'error',records:'registros',
+ act_add:'añadió',act_edit:'editó',act_del:'borró',act_reset:'reinició el historial',act_import:'importó',act_restore:'restauró',
+ app_tel:'Teléfono'},
+en:{loc:'en-GB',who_are_you:'Who are you?',enter:'Sign in',pin6:'The code has 6 digits.',too_many:'Too many attempts. Wait a few minutes.',no_net:'No internet.',wrong_pin:'Wrong code.',
+ next:'Next to hang up',anyone:'Anyone',last_cut:'Last time {n} hung up · {d} at {h}',no_recs_hint:'No records yet. Tap who hung up.',cut:'{n} hung up',n_calls:'{c} calls recorded',undo:'Undo',manual_btn:'+ Record with another date/time',
+ times:'times {n}',history:'History',tap_edit:'Tap a record to edit it.',no_calls:'No calls recorded.',off_turn:'out of turn',manual:'manual',added_by:'added by {n}',today:'Today',yesterday:'Yesterday',del_q:'Delete?',
+ sheet_t:'{n} hung up — which app was it?',other:'Other…',which_app:'Which app?',cancel:'Cancel',edit_rec:'Edit record',new_rec:'New record',no_app:'No app',save:'Save',delete_rec:'Delete record',confirm_del:'Confirm: delete',bad_date:'Invalid date.',app_name_req:'Type the app name.',
+ settings:'Settings',close:'Close',language:'Language',account:'Account',session:'Signed in: {n}',logout:'Sign out',data:'Data',export:'Export',import:'Import',copy:'Copy',import_these:'Import this data',exported:'{c} records exported.',paste_here:'Paste the exported data here.',copied:'Copied.',copy_manual:'Select and copy manually.',invalid:'Invalid data.',none_found:'No records found.',imported:'{c} imported',existed:', {d} already existed',import_err:'Import failed.',
+ activity:'Activity',activity_hint:'Who added, edited or deleted records.',no_activity:'No activity yet.',open_admin:'Open admin panel',reset_hint:'Deletes the whole history. It stays in the log and can be restored in the admin panel.',reset_q:'Delete everything?',reset_yes:'Yes, delete all',
+ full_log:'Full log',full_log_hint:'Every change keeps the previous state. "Restore" undoes that change.',restore:'Restore',confirm:'Confirm?',restored:'Restored.',restore_err:'Could not restore.',
+ old_data:'Data from the old version',old_found:'Found {c} records from the old app on this phone. Import them to the cloud?',not_now:'Not now',
+ connecting:'connecting…',synced:'synced',offline:'offline',no_session:'signed out',error:'error',records:'records',
+ act_add:'added',act_edit:'edited',act_del:'deleted',act_reset:'reset the history',act_import:'imported',act_restore:'restored',
+ app_tel:'Phone'}
+};
+let LANG='pt';try{const l=localStorage.getItem('ct-lang');if(T[l])LANG=l}catch(e){}
+const t=(k,v)=>{let s=(T[LANG][k]!=null?T[LANG][k]:T.pt[k])||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const LANGS=[['pt','Português'],['es','Español'],['en','English']];
+['lang','langL','langS'].forEach(id=>{const sel=document.getElementById(id);LANGS.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=id==='lang'?v.toUpperCase():n;sel.append(o)});sel.onchange=()=>setLang(sel.value)});
+
+const APPS=['tel','wa','ig','dc'];
+const APPN={wa:'WhatsApp',ig:'Instagram',dc:'Discord',ft:'FaceTime'};
+const appName=a=>!a?'':(a==='tel'?t('app_tel'):(APPN[a]||(a.indexOf('o:')===0?a.slice(2):a)));
 const SV=(p)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const ICONS={
  tel:['#5b6b85',SV('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>')],
@@ -197,37 +241,53 @@ const ICONS={
  ft:['#2fa84f',SV('<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>')],
  o:['#868b96',SV('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>')]
 };
-const appIcon=a=>{const k=ICONS[a]?a:'o';const s=document.createElement('span');s.className='ic';s.style.background=ICONS[k][0];s.innerHTML=ICONS[k][1];s.title=appName(a)||'Outra';s.setAttribute('role','img');s.setAttribute('aria-label',appName(a)||'Outra');return s};
-const appName=a=>!a?'':(APPS[a]||OLDAPPS[a]||(a.indexOf('o:')===0?a.slice(2):a));
+const appIcon=a=>{const k=ICONS[a]?a:'o';const s=document.createElement('span');s.className='ic';s.style.background=ICONS[k][0];s.innerHTML=ICONS[k][1];const n=appName(a)||t('other');s.title=n;s.setAttribute('role','img');s.setAttribute('aria-label',n);return s};
 const other=w=>w==='jo'?'ju':'jo';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const F=window.FB;
-let L=[],LOG=[],db=null,me=null,isAdmin=false;
+let L=[],LOG=[],db=null,me=null,isAdmin=false,ADDER={};
 const pad=n=>String(n).padStart(2,'0');
-const fmtT=t=>new Date(t).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
-const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
-const fmtD=t=>{const d=new Date(t),n=new Date(),y=new Date();y.setDate(n.getDate()-1);if(dayKey(t)===dayKey(n))return'Hoje';if(dayKey(t)===dayKey(y))return'Ontem';return d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})};
-const fmtDT=t=>{const d=new Date(t);return d.toLocaleDateString('pt-PT',{day:'numeric',month:'short'})+' '+fmtT(t)};
-const toLocalInput=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
-const clean=e=>{const o={w:e.w,t:e.t};if(e.m)o.m=1;if(e.a)o.a=String(e.a).slice(0,30);return o};
-const desc=e=>e?(P[e.w]+' cortou · '+fmtDT(e.t)+(e.a?' · '+appName(e.a):'')):'';
-function status(txt,cls){const s=$('sync');s.textContent=txt;s.className='sync '+(cls||'')}
+const loc=()=>t('loc');
+const fmtT=x=>new Date(x).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'});
+const dayKey=x=>{const d=new Date(x);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
+const fmtD=x=>{const d=new Date(x),n=new Date(),y=new Date();y.setDate(n.getDate()-1);if(dayKey(x)===dayKey(n))return t('today');if(dayKey(x)===dayKey(y))return t('yesterday');const s=d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)};
+const fmtDT=x=>{const d=new Date(x);return d.toLocaleDateString(loc(),{day:'numeric',month:'short'})+' '+fmtT(x)};
+const toLocalInput=x=>{const d=new Date(x);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+const clean=e=>{const o={w:e.w,t:e.t};if(e.m)o.m=1;if(e.a)o.a=String(e.a).slice(0,30);if(e.b==='jo'||e.b==='ju')o.b=e.b;return o};
+const desc=e=>e?(t('cut',{n:P[e.w]})+' · '+fmtDT(e.t)+(e.a?' · '+appName(e.a):'')):'';
+let stKey='connecting',stCls='';
+function status(k,cls,extra){stKey=k;stCls=cls||'';const s=$('sync');s.textContent=t(k)+(extra?': '+extra:'');s.className='sync '+stCls}
+const adderOf=e=>e.b?P[e.b]:(ADDER[e.id]||'');
+
+// ---------- textos estáticos ----------
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+ ['lang','langL','langS'].forEach(id=>$(id).value=LANG);
+ $('bJo').textContent=t('cut',{n:'Joel'});$('bJu').textContent=t('cut',{n:'Juliana'});
+ $('tJo').textContent=t('times',{n:'Joel'});$('tJu').textContent=t('times',{n:'Juliana'});
+ $('pin').setAttribute('aria-label',t('pin6'));$('othT').placeholder=t('which_app');$('edO').placeholder=t('which_app');
+ $('bGear').setAttribute('aria-label',t('settings'));
+ if(me)$('meN').textContent=t('session',{n:me.name});
+ buildApps();buildEdSelect();status(stKey,stCls);render();renderLogs();
+}
+function setLang(l){if(!T[l])return;LANG=l;try{localStorage.setItem('ct-lang',l)}catch(e){}applyLang()}
 
 // ---------- render ----------
 function render(){
  const n=L.length?other(L[L.length-1].w):null;
  $('next').className='next '+(n||'');
- $('nextName').textContent=n?P[n]:'Qualquer um';
- if(n){const last=L[L.length-1];$('nextWhy').textContent='Da última vez cortou '+(last.w==='jo'?'o ':'a ')+P[last.w]+' · '+fmtD(last.t).toLowerCase()+' às '+fmtT(last.t)}else $('nextWhy').textContent='Ainda não há registos. Carrega em quem cortou.';
+ $('nextName').textContent=n?P[n]:t('anyone');
+ if(n){const last=L[L.length-1];$('nextWhy').textContent=t('last_cut',{n:P[last.w],d:fmtD(last.t).toLowerCase(),h:fmtT(last.t)})}else $('nextWhy').textContent=t('no_recs_hint');
  $('bJo').classList.toggle('turn',n==='jo');$('bJu').classList.toggle('turn',n==='ju');
  const cj=L.filter(e=>e.w==='jo').length,cu=L.length-cj;
  $('cJo').textContent=cj;$('cJu').textContent=cu;
  $('barJo').style.width=(L.length?cj/L.length*100:50)+'%';
  $('bUndo').hidden=!(me&&L.length);
- $('last').textContent=L.length?L.length+' chamadas registadas':'';
+ $('last').textContent=L.length?t('n_calls',{c:L.length}):'';
  const h=$('hist');h.textContent='';
- if(!L.length){h.append(el('li','empty','Sem chamadas registadas.'));return}
+ if(!L.length){h.append(el('li','empty',t('no_calls')));return}
  let prevDay='';
  for(let i=L.length-1;i>=0;i--){
   const e=L[i],k=dayKey(e.t);
@@ -236,83 +296,86 @@ function render(){
   const dot=el('span','dot');dot.style.background=e.w==='jo'?'var(--jo)':'var(--ju)';
   const g=el('div');g.style.flex='1';
   const who=el('div','who',P[e.w]||'?');
-  if(i>0&&L[i-1].w===e.w)who.append(el('span','tag','fora de vez'));
-  if(e.m)who.append(el('span','tag','manual'));
-  const wh=el('div','when',fmtT(e.t));if(e.a){wh.append(appIcon(e.a));if(e.a.indexOf('o:')===0)wh.append(document.createTextNode(appName(e.a)))}
+  if(i>0&&L[i-1].w===e.w)who.append(el('span','tag',t('off_turn')));
+  if(e.m)who.append(el('span','tag',t('manual')));
+  const wh=el('div','when',fmtT(e.t));
+  if(e.a){wh.append(appIcon(e.a));if(e.a.indexOf('o:')===0)wh.append(document.createTextNode(appName(e.a)))}
+  const ad=adderOf(e);if(ad)wh.append(el('span','by','· '+t('added_by',{n:ad})));
   g.append(who,wh);
   row.append(dot,g);row.onclick=()=>openEdit(e);li.append(row);
-  if(me){const del=el('button','del','×');del.setAttribute('aria-label','Apagar registo');
-   del.onclick=()=>{if(del.classList.contains('sure'))delEntry(e);else{del.classList.add('sure');del.textContent='Apagar?';setTimeout(()=>{del.classList.remove('sure');del.textContent='×'},3000)}};li.append(del)}
+  if(me){const del=el('button','del','×');del.setAttribute('aria-label',t('delete_rec'));
+   del.onclick=()=>{if(del.classList.contains('sure'))delEntry(e);else{del.classList.add('sure');del.textContent=t('del_q');setTimeout(()=>{del.classList.remove('sure');del.textContent='×'},3000)}};li.append(del)}
   h.append(li);
  }
 }
-const ACT={add:'adicionou',edit:'editou',del:'apagou',reset:'fez reset ao histórico',import:'importou',restore:'restaurou'};
 function logLine(x){
- const t=el('div','t');const b=el('b',null,x.n||'?');t.append(b,document.createTextNode(' '+(ACT[x.act]||x.act)));
+ const tt=el('div','t');tt.append(el('b',null,x.n||'?'),document.createTextNode(' '+t('act_'+x.act)));
  let det='';
  if(x.act==='add')det=desc(x.new);
  else if(x.act==='del')det=desc(x.old);
  else if(x.act==='edit')det=desc(x.old)+'  →  '+desc(x.new);
- else if(x.act==='reset')det=(x.old?Object.keys(x.old).length:0)+' registos';
- else if(x.act==='import')det=(x.new?Object.keys(x.new).length:0)+' registos';
+ else if(x.act==='reset')det=(x.old?Object.keys(x.old).length:0)+' '+t('records');
+ else if(x.act==='import')det=(x.new?Object.keys(x.new).length:0)+' '+t('records');
  else if(x.act==='restore')det=x.note||'';
- if(det)t.append(document.createTextNode(': '+det));
- t.append(el('small',null,fmtDT(x.at)));
- return t;
+ if(det)tt.append(document.createTextNode(': '+det));
+ tt.append(el('small',null,fmtDT(x.at)));
+ return tt;
 }
 function renderLogs(){
- const pub=$('pubLog');pub.textContent='';
- const rev=LOG.slice().reverse();
- if(!rev.length)pub.append(el('li','empty','Ainda sem atividade.'));
- rev.slice(0,60).forEach(x=>{const li=el('li');li.append(logLine(x));pub.append(li)});
  if(!isAdmin)return;
+ const rev=LOG.slice().reverse();
+ const pub=$('pubLog');pub.textContent='';
+ if(!rev.length)pub.append(el('li','empty',t('no_activity')));
+ rev.slice(0,60).forEach(x=>{const li=el('li');li.append(logLine(x));pub.append(li)});
  const ad=$('admLog');ad.textContent='';
- if(!rev.length)ad.append(el('li','empty','Ainda sem atividade.'));
+ if(!rev.length)ad.append(el('li','empty',t('no_activity')));
  rev.forEach(x=>{const li=el('li');li.append(logLine(x));
-  if(x.act!=='restore'){const r=el('button',null,'Restaurar');r.onclick=()=>{if(r.dataset.sure){restore(x)}else{r.dataset.sure=1;r.textContent='Confirmar?';setTimeout(()=>{delete r.dataset.sure;r.textContent='Restaurar'},3000)}};li.append(r)}
+  if(x.act!=='restore'){const r=el('button',null,t('restore'));r.onclick=()=>{if(r.dataset.sure){restore(x)}else{r.dataset.sure=1;r.textContent=t('confirm');setTimeout(()=>{delete r.dataset.sure;r.textContent=t('restore')},3000)}};li.append(r)}
   ad.append(li)});
 }
 
-// ---------- writes (cada alteração + log no mesmo update) ----------
-const ready=()=>{if(!db||!me){status('sem sessão','off');return false}return true};
+// ---------- escrita (alteração + log no mesmo update) ----------
+const ready=()=>{if(!db||!me){status('no_session','off');return false}return true};
 function commit(changes,act,extra){
  if(!ready())return Promise.reject();
  const lid=F.push(F.ref(db,'log')).key;
  const entry=Object.assign({by:me.uid,n:me.name,act,at:Date.now()},extra||{});
  for(const k in entry)if(entry[k]===undefined||entry[k]===null)delete entry[k];
  changes['log/'+lid]=entry;
- return F.update(F.ref(db),changes).catch(err=>{status('erro: '+(err.code||err.message),'off');throw err});
+ return F.update(F.ref(db),changes).catch(err=>{status('error','off',err.code||err.message);throw err});
 }
-function addEntry(o){const id=F.push(F.ref(db,'cortes')).key;const c={};c['cortes/'+id]=clean(o);return commit(c,'add',{id,new:clean(o)})}
-function editEntry(e,o){const c={};c['cortes/'+e.id]=clean(o);return commit(c,'edit',{id:e.id,old:clean(e),new:clean(o)})}
+function addEntry(o){o=Object.assign({},o,{b:me&&me.k});const id=F.push(F.ref(db,'cortes')).key;const c={};c['cortes/'+id]=clean(o);return commit(c,'add',{id,new:clean(o)})}
+function editEntry(e,o){if(e.b)o.b=e.b;const c={};c['cortes/'+e.id]=clean(o);return commit(c,'edit',{id:e.id,old:clean(e),new:clean(o)})}
 function delEntry(e){if(!me)return;const c={};c['cortes/'+e.id]=null;return commit(c,'del',{id:e.id,old:clean(e)})}
 function restore(x){
  if(!isAdmin)return;const c={};let note='';
- if(x.act==='add'){c['cortes/'+x.id]=null;note='removido: '+desc(x.new)}
+ if(x.act==='add'){c['cortes/'+x.id]=null;note=desc(x.new)}
  else if(x.act==='del'||x.act==='edit'){c['cortes/'+x.id]=x.old;note=desc(x.old)}
- else if(x.act==='reset'){for(const id in (x.old||{}))c['cortes/'+id]=x.old[id];note=Object.keys(x.old||{}).length+' registos do reset'}
- else if(x.act==='import'){for(const id in (x.new||{}))c['cortes/'+id]=null;note='importação anulada'}
+ else if(x.act==='reset'){for(const id in (x.old||{}))c['cortes/'+id]=x.old[id];note='reset · '+Object.keys(x.old||{}).length+' '+t('records')}
+ else if(x.act==='import'){for(const id in (x.new||{}))c['cortes/'+id]=null;note='import ✕'}
  if(!Object.keys(c).length)return;
- commit(c,'restore',{note}).then(()=>{$('amsg').textContent='Restaurado.'}).catch(()=>{$('amsg').textContent='Não foi possível restaurar.'});
+ commit(c,'restore',{note}).then(()=>{$('amsg').textContent=t('restored')}).catch(()=>{$('amsg').textContent=t('restore_err')});
 }
 function importEntries(arr){
  const have=new Set(L.map(e=>e.w+'|'+e.t));const c={},added={};
- for(const e of arr){const k=e.w+'|'+e.t;if(have.has(k))continue;have.add(k);const id=F.push(F.ref(db,'cortes')).key;c['cortes/'+id]=clean(e);added[id]=clean(e)}
+ for(const e of arr){const k=e.w+'|'+e.t;if(have.has(k))continue;have.add(k);const id=F.push(F.ref(db,'cortes')).key;const o=clean(Object.assign({},e,{b:e.b||me.k}));c['cortes/'+id]=o;added[id]=o}
  const n=Object.keys(added).length;
  if(!n)return Promise.resolve([0,arr.length]);
  return commit(c,'import',{new:added}).then(()=>[n,arr.length-n]);
 }
 
 // ---------- escolher app ----------
-const appsBox=$('apps');
-Object.keys(APPS).forEach(a=>{const b=el('button');b.append(appIcon(a),document.createTextNode(APPS[a]));b.dataset.a=a;appsBox.append(b)});
-{const b=el('button');b.append(appIcon('o'),document.createTextNode('Outra…'));b.dataset.a='o';appsBox.append(b)}
 let shW=null;
-const openSheet=w=>{shW=w;$('shT').textContent=P[w]+' cortou — por onde foi a chamada?';$('oth').hidden=true;$('othT').value='';$('sheet').hidden=false};
+function buildApps(){
+ const box=$('apps');box.textContent='';
+ APPS.concat(['o']).forEach(a=>{const b=el('button');b.append(appIcon(a),document.createTextNode(a==='o'?t('other'):appName(a)));
+  b.onclick=()=>{if(a==='o'){$('oth').hidden=false;$('othT').focus();return}addEntry({w:shW,t:Date.now(),a});closeSheet()};box.append(b)});
+ if(shW)$('shT').textContent=t('sheet_t',{n:P[shW]});
+}
+const openSheet=w=>{shW=w;$('shT').textContent=t('sheet_t',{n:P[w]});$('oth').hidden=true;$('othT').value='';$('sheet').hidden=false};
 const closeSheet=()=>{$('sheet').hidden=true;shW=null};
 $('bJo').onclick=()=>openSheet('jo');
 $('bJu').onclick=()=>openSheet('ju');
-appsBox.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='o'){$('oth').hidden=false;$('othT').focus();return}addEntry({w:shW,t:Date.now(),a});closeSheet()});
 $('othOk').onclick=()=>{const v=$('othT').value.trim();if(!v){$('othT').focus();return}addEntry({w:shW,t:Date.now(),a:'o:'+v});closeSheet()};
 $('othT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('othOk').click()}};
 $('shNo').onclick=closeSheet;
@@ -320,35 +383,36 @@ $('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
 
 // ---------- editar / manual ----------
 const edA=$('edA');
-[['','Sem app']].concat(Object.keys(APPS).map(a=>[a,APPS[a]])).concat([['o','Outra…']]).forEach(([v,t])=>{const o=el('option',null,t);o.value=v;edA.append(o)});
+function buildEdSelect(){const v=edA.value;edA.textContent='';[['',t('no_app')]].concat(APPS.map(a=>[a,appName(a)])).concat([['o',t('other')]]).forEach(([val,tx])=>{const o=el('option',null,tx);o.value=val;edA.append(o)});edA.value=v||'tel'}
 edA.onchange=()=>{$('edO').hidden=edA.value!=='o'};
 let edCur=null;
 function openEdit(e){
  edCur=e;$('edErr').textContent='';
- $('edT').textContent=e?'Editar registo':'Novo registo';
+ $('edT').textContent=e?t('edit_rec'):t('new_rec');
  $('edF').querySelector('input[name=ew][value='+(e?e.w:'jo')+']').checked=true;
  const a=e&&e.a||'';
- if(a.indexOf('o:')===0){edA.value='o';$('edO').value=a.slice(2)}else{edA.value=e?a:'tel';$('edO').value=''}
+ if(a.indexOf('o:')===0){edA.value='o';$('edO').value=a.slice(2)}else{edA.value=e?(APPS.indexOf(a)>=0?a:''):'tel';$('edO').value=''}
  $('edO').hidden=edA.value!=='o';
  $('edD').value=toLocalInput(e?e.t:Date.now());
- $('edDel').hidden=!(e&&me);
+ const ad=e?adderOf(e):'';$('edBy').textContent=ad?t('added_by',{n:ad}):'';
+ $('edDel').hidden=!(e&&me);$('edDel').textContent=t('delete_rec');
  $('ed').hidden=false;
 }
 $('bMan').onclick=()=>openEdit(null);
 $('edNo').onclick=()=>{$('ed').hidden=true};
 $('ed').onclick=e=>{if(e.target===$('ed'))$('ed').hidden=true};
-$('edDel').onclick=()=>{if(!edCur)return;const b=$('edDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar: apagar';setTimeout(()=>{delete b.dataset.sure;b.textContent='Apagar registo'},3000);return}delete b.dataset.sure;b.textContent='Apagar registo';delEntry(edCur);$('ed').hidden=true};
+$('edDel').onclick=()=>{if(!edCur)return;const b=$('edDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('confirm_del');setTimeout(()=>{delete b.dataset.sure;b.textContent=t('delete_rec')},3000);return}delete b.dataset.sure;delEntry(edCur);$('ed').hidden=true};
 $('edF').onsubmit=ev=>{ev.preventDefault();
- const t=new Date($('edD').value).getTime();if(isNaN(t)){$('edErr').textContent='Data inválida.';return}
- let a=edA.value;if(a==='o'){const v=$('edO').value.trim();if(!v){$('edErr').textContent='Escreve o nome da app.';return}a='o:'+v}
+ const tm=new Date($('edD').value).getTime();if(isNaN(tm)){$('edErr').textContent=t('bad_date');return}
+ let a=edA.value;if(a==='o'){const v=$('edO').value.trim();if(!v){$('edErr').textContent=t('app_name_req');return}a='o:'+v}
  const w=$('edF').querySelector('input[name=ew]:checked').value;
- const o={w,t};if(a)o.a=a;
+ const o={w,t:tm};if(a)o.a=a;
  if(edCur){if(edCur.m)o.m=1;editEntry(edCur,o)}else{o.m=1;addEntry(o)}
  $('ed').hidden=true};
 $('bUndo').onclick=()=>{if(L.length)delEntry(L[L.length-1])};
 
-// ---------- definições ----------
-$('bGear').onclick=()=>{$('set').hidden=false;renderLogs()};
+// ---------- definições (só admin) ----------
+$('bGear').onclick=()=>{if(!isAdmin)return;$('set').hidden=false;renderLogs()};
 $('setX').onclick=()=>{$('set').hidden=true};
 $('bAdm').onclick=()=>{if(!isAdmin)return;$('adm').hidden=false;$('amsg').textContent='';renderLogs()};
 $('admX').onclick=()=>{$('adm').hidden=true};
@@ -357,55 +421,58 @@ $('rNo').onclick=()=>{$('rc').hidden=true;$('bReset').hidden=false};
 $('rYes').onclick=()=>{$('rc').hidden=true;$('bReset').hidden=false;if(!isAdmin||!L.length)return;const old={};L.forEach(e=>old[e.id]=clean(e));commit({cortes:null},'reset',{old})};
 function parseLog(txt){const d=JSON.parse(txt);const arr=Array.isArray(d)?d:(d&&Array.isArray(d.log)?d.log:[]);return arr.filter(e=>e&&(e.w==='jo'||e.w==='ju')&&typeof e.t==='number')}
 const showTx=m=>{$('tx').hidden=false;$('txAct').hidden=false;$('bCopy').hidden=m!=='exp';$('bDoImp').hidden=m!=='imp'};
-$('bExp').onclick=()=>{$('tx').value=JSON.stringify({log:L.map(clean)});showTx('exp');$('dmsg').textContent=L.length+' registos exportados.'};
-$('bImp').onclick=()=>{$('tx').value='';showTx('imp');$('tx').focus();$('dmsg').textContent='Cola aqui os dados exportados.'};
+$('bExp').onclick=()=>{$('tx').value=JSON.stringify({log:L.map(clean)});showTx('exp');$('dmsg').textContent=t('exported',{c:L.length})};
+$('bImp').onclick=()=>{$('tx').value='';showTx('imp');$('tx').focus();$('dmsg').textContent=t('paste_here')};
 $('bTxClose').onclick=()=>{$('tx').hidden=true;$('txAct').hidden=true;$('dmsg').textContent=''};
-$('bCopy').onclick=()=>{const t=$('tx');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>$('dmsg').textContent='Copiado.').catch(()=>{try{document.execCommand('copy');$('dmsg').textContent='Copiado.'}catch(e){$('dmsg').textContent='Seleciona e copia manualmente.'}})};
-$('bDoImp').onclick=()=>{let arr;try{arr=parseLog($('tx').value)}catch(e){$('dmsg').textContent='Dados inválidos.';return}if(!arr.length){$('dmsg').textContent='Nenhum registo encontrado.';return}
- importEntries(arr).then(([n,d])=>{$('dmsg').textContent=n+' importados'+(d?', '+d+' já existiam':'')+'.';$('tx').hidden=true;$('txAct').hidden=true}).catch(()=>{$('dmsg').textContent='Erro ao importar.'})};
+$('bCopy').onclick=()=>{const x=$('tx');x.select();(navigator.clipboard?navigator.clipboard.writeText(x.value):Promise.reject()).then(()=>$('dmsg').textContent=t('copied')).catch(()=>{try{document.execCommand('copy');$('dmsg').textContent=t('copied')}catch(e){$('dmsg').textContent=t('copy_manual')}})};
+$('bDoImp').onclick=()=>{let arr;try{arr=parseLog($('tx').value)}catch(e){$('dmsg').textContent=t('invalid');return}if(!arr.length){$('dmsg').textContent=t('none_found');return}
+ importEntries(arr).then(([n,d])=>{$('dmsg').textContent=t('imported',{c:n})+(d?t('existed',{d}):'')+'.';$('tx').hidden=true;$('txAct').hidden=true}).catch(()=>{$('dmsg').textContent=t('import_err')})};
 
 // ---------- migração da APK antiga ----------
 let pendingImp=null;
 if(location.hash.indexOf('#import=')===0){try{pendingImp=parseLog(decodeURIComponent(location.hash.slice(8)))}catch(e){}history.replaceState(null,'',location.pathname)}
 let migrated=false;try{migrated=localStorage.getItem('ct-migrated')==='1'}catch(e){}
 const markMig=()=>{try{localStorage.setItem('ct-migrated','1')}catch(e){}migrated=true;$('impBox').hidden=true;pendingImp=null};
-function offerImport(){if(!pendingImp||!pendingImp.length||migrated)return;const have=new Set(L.map(e=>e.w+'|'+e.t));const nNew=pendingImp.filter(e=>!have.has(e.w+'|'+e.t)).length;if(!nNew){markMig();return}$('impTxt').textContent='Encontrei '+nNew+' registos da versão antiga da app neste telemóvel. Importar para a nuvem?';$('impBox').hidden=false}
+function offerImport(){if(!pendingImp||!pendingImp.length||migrated)return;const have=new Set(L.map(e=>e.w+'|'+e.t));const nNew=pendingImp.filter(e=>!have.has(e.w+'|'+e.t)).length;if(!nNew){markMig();return}$('impTxt').textContent=t('old_found',{c:nNew});$('impBox').hidden=false}
 $('iYes').onclick=()=>{importEntries(pendingImp).then(markMig).catch(()=>{})};
 $('iNo').onclick=markMig;
 
 // ---------- auth + sync ----------
-render();
+function setRole(){$('bGear').hidden=!isAdmin;$('lang').hidden=!me||isAdmin;if(!isAdmin){$('set').hidden=true;$('adm').hidden=true}}
+applyLang();
 setInterval(render,60000);
 try{
  const app=F.initializeApp(CFG);const auth=F.getAuth(app);let unsub=[];
- $('lf').onsubmit=ev=>{ev.preventDefault();const pin=$('pin').value.trim();if(!/^[0-9]{6}$/.test(pin)){$('lerr').textContent='O código tem 6 dígitos.';return}
+ $('lf').onsubmit=ev=>{ev.preventDefault();const pin=$('pin').value.trim();if(!/^[0-9]{6}$/.test(pin)){$('lerr').textContent=t('pin6');return}
   const u=$('lf').querySelector('input[name=lu]:checked').value;$('lgo').disabled=true;$('lerr').textContent='';
-  F.signInWithEmailAndPassword(auth,u+DOM,pin).catch(err=>{const c=err.code||'';$('lerr').textContent=c.indexOf('too-many')>=0?'Demasiadas tentativas. Espera uns minutos.':(c.indexOf('network')>=0?'Sem internet.':'Código errado.');$('pin').value=''}).finally(()=>{$('lgo').disabled=false})};
+  F.signInWithEmailAndPassword(auth,u+DOM,pin).catch(err=>{const c=err.code||'';$('lerr').textContent=c.indexOf('too-many')>=0?t('too_many'):(c.indexOf('network')>=0?t('no_net'):t('wrong_pin'));$('pin').value=''}).finally(()=>{$('lgo').disabled=false})};
  $('bOut').onclick=()=>{$('set').hidden=true;$('adm').hidden=true;F.signOut(auth)};
  F.onAuthStateChanged(auth,u=>{
   unsub.forEach(f=>{try{f()}catch(e){}});unsub=[];
-  if(!u){db=null;me=null;isAdmin=false;L=[];LOG=[];render();$('login').hidden=false;status('sem sessão','off');return}
+  if(!u){db=null;me=null;isAdmin=false;L=[];LOG=[];ADDER={};setRole();render();$('login').hidden=false;status('no_session','off');return}
   const nm=(u.email||'').split('@')[0];
-  me={uid:u.uid,name:nm==='joel'?'Joel':nm==='juliana'?'Juliana':nm};
+  me={uid:u.uid,name:nm==='joel'?'Joel':nm==='juliana'?'Juliana':nm,k:nm==='joel'?'jo':(nm==='juliana'?'ju':null)};
   isAdmin=u.uid===ADMIN_UID;
-  $('admSec').hidden=!isAdmin;
-  $('meN').textContent='Sessão: '+me.name;
+  setRole();
+  $('meN').textContent=t('session',{n:me.name});
   $('login').hidden=true;$('pin').value='';
   db=F.getDatabase(app);
-  unsub.push(F.onValue(F.ref(db,'.info/connected'),s=>s.val()?status('sincronizado','ok'):status('offline','off')));
+  unsub.push(F.onValue(F.ref(db,'.info/connected'),s=>s.val()?status('synced','ok'):status('offline','off')));
   unsub.push(F.onValue(F.ref(db,'cortes'),snap=>{
    const v=snap.val()||{};
    L=Object.keys(v).map(id=>Object.assign({id},v[id])).filter(e=>e.w&&e.t).sort((a,b)=>a.t-b.t);
    render();
    if(pendingImp)offerImport();
-  },err=>status('erro: '+err.code,'off')));
-  unsub.push(F.onValue(F.query(F.ref(db,'log'),F.orderByChild('at'),F.limitToLast(500)),snap=>{
+  },err=>status('error','off',err.code)));
+  unsub.push(F.onValue(F.query(F.ref(db,'log'),F.orderByChild('at'),F.limitToLast(1000)),snap=>{
    const v=snap.val()||{};
    LOG=Object.keys(v).map(id=>Object.assign({lid:id},v[id])).sort((a,b)=>a.at-b.at);
+   ADDER={};LOG.forEach(x=>{if(x.act==='add'&&x.id)ADDER[x.id]=x.n;else if(x.act==='import'&&x.new)for(const id in x.new)ADDER[id]=x.n});
+   render();
    if(!$('set').hidden||!$('adm').hidden)renderLogs();
   },()=>{}));
  });
-}catch(err){status('erro','off')}
+}catch(err){status('error','off')}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
